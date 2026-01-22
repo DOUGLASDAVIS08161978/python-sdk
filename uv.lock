@@ -8,6 +8,7 @@ resolution-markers = [
 
 [manifest]
 members = [
+    "inspector-demo",
     "mcp",
     "mcp-everything-server",
     "mcp-simple-auth",
@@ -597,6 +598,17 @@ sdist = { url = "https://files.pythonhosted.org/packages/e4/9e/83aaa750e9c8115d3
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e6/04/190b336a006d4e1275c2dde1bf953336e818d18b779f24947579bb4ba48d/inline_snapshot-0.28.0-py3-none-any.whl", hash = "sha256:9988f82ee5e719445bbc437d0dc01e0a3c4c94f0ba910f8ad8b573cf15aa8348", size = 69026, upload-time = "2025-08-24T21:48:02.342Z" },
 ]
+
+[[package]]
+name = "inspector-demo"
+version = "0.1.0"
+source = { editable = "examples/servers/inspector-demo" }
+dependencies = [
+    { name = "mcp" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "mcp", editable = "." }]
 
 [[package]]
 name = "jinja2"

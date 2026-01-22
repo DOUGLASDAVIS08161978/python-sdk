@@ -360,6 +360,51 @@ def run(
 
 
 @app.command()
+def inspect(
+    file_spec: str = typer.Argument(
+        ...,
+        help="Python file to inspect, optionally with :object suffix",
+    ),
+    trace: Annotated[
+        bool,
+        typer.Option(
+            "--trace",
+            "-t",
+            help="Enable request/response tracing",
+        ),
+    ] = False,
+) -> None:  # pragma: no cover
+    """Interactively inspect and debug an MCP server.
+
+    Launch an interactive REPL to explore server capabilities, test tools,
+    read resources, and debug server behavior with request/response tracing.
+    """
+    file, server_object = _parse_file_path(file_spec)
+
+    logger.debug(
+        "Starting inspector",
+        extra={
+            "file": str(file),
+            "server_object": server_object,
+            "trace": trace,
+        },
+    )
+
+    try:
+        import asyncio
+
+        from mcp.cli.inspector import run_inspector
+
+        asyncio.run(run_inspector(str(file), server_object, trace))
+    except ImportError as e:
+        logger.error(f"Failed to import inspector: {e}")
+        sys.exit(1)
+    except Exception:
+        logger.exception("Inspector failed", extra={"file": str(file)})
+        sys.exit(1)
+
+
+@app.command()
 def install(
     file_spec: str = typer.Argument(
         ...,
